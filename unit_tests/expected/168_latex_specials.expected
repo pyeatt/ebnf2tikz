@@ -1,0 +1,14 @@
+Unable to open input file bnfnodes.dat. Continuing
+production: latex_specials
+  choice
+    terminal '\'
+    terminal '~'
+    terminal '^'
+    terminal '&'
+    terminal '%'
+    terminal '$'
+    terminal '#'
+    terminal '_'
+    terminal '{'
+    terminal '}'
+    terminal 'a\b~c^d'
