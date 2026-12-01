@@ -45,8 +45,11 @@ using namespace ast;
 /**
  * @brief Escape LaTeX special characters and wrap in a font command.
  *
- * Prepends a backslash to LaTeX-special characters (&, %, $, #, _, {, }, ~, ^, \\)
- * and wraps the result in @c \\fontspec{...\\strut}.
+ * Prepends a backslash to the LaTeX-special characters &, %, $, #, _, {,
+ * and }.  A backslash, tilde, or caret cannot be escaped that way,
+ * because @c \\\\ is a line break and @c \\~ and @c \\^ are accents, so
+ * those three are written as text commands instead.  The result is
+ * wrapped in @c \\fontspec{...\\strut}.
  *
  * @param fontspec The LaTeX font command name (e.g., "railtermname").
  * @param s        The raw text to format.
@@ -59,9 +62,18 @@ static string astLatexwrite(const string &fontspec, const string &s)
   outs << "\\" << fontspec << "{";
   for(auto i = s.begin(); i != s.end(); i++)
     {
-      if(strchr("&%$#_{}~^\\", *i) != nullptr)
-        outs << "\\";
-      outs << *i;
+      if(*i == '\\')
+        outs << "\\textbackslash{}";
+      else if(*i == '~')
+        outs << "\\textasciitilde{}";
+      else if(*i == '^')
+        outs << "\\textasciicircum{}";
+      else
+        {
+          if(strchr("&%$#_{}", *i) != nullptr)
+            outs << "\\";
+          outs << *i;
+        }
     }
   if(s != "|")
     outs << "\\strut}";

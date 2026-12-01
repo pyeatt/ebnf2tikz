@@ -1,0 +1,4 @@
+(* Terminals made of LaTeX special characters.  Backslash, tilde, and
+   caret must be written as text commands, not escaped with a
+   backslash, which would give a line break or an accent. *)
+latex_specials = '\' | '~' | '^' | '&' | '%' | '$' | '#' | '_' | '{' | '}' | 'a\b~c^d' ;
